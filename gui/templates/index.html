@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinGetPro &mdash; Win10 Visual Package Manager</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="win10-shell">
+    <!-- Compact Win10 Fluent Header -->
+    <header class="win10-header">
+      <div class="brand-group">
+        <div class="win-logo-tile" aria-hidden="true">
+          <span class="sq c1"></span><span class="sq c2"></span>
+          <span class="sq c3"></span><span class="sq c4"></span>
+        </div>
+        <div>
+          <h1>WinGetPro <span class="ver-badge">Win10 Manager</span></h1>
+          <p class="subtitle">Checklist batch runner &bull; Deep <code>winget</code> flags &bull; MSI GUID purge</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="selectionBadge" class="sel-badge">
+          <svg class="mini-ico" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span id="selectionBadgeText">0 Checked</span>
+        </span>
+        <button id="btnSourceRepair" class="tile-btn tile-teal" type="button" title="Reset & refresh Winget sources">Repair Sources</button>
+        <button id="btnDoctor" class="tile-btn tile-amber" type="button" aria-label="Run WinGet Doctor" title="Check winget engine & sources">
+          <svg class="mini-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6M12 9v6"/></svg>
+          Doctor
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact 4x2 Win10 Colourful Mini-Cards -->
+    <section class="tile-grid" aria-label="Primary Action Tiles">
+      <button class="metro-tile tile-blue" id="tileSearchFocus" type="button">
+        <span class="tile-badge" aria-hidden="true">
+          <svg class="tile-ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="rgba(255,255,255,0.18)"/><line x1="20" y1="20" x2="15" y2="15"/></svg>
+        </span>
+        <span class="tile-text">
+          <span class="tile-label">Search Apps</span>
+          <span class="tile-sub">Catalog &amp; IDs</span>
+        </span>
+      </button>
+
+      <button class="metro-tile tile-green" data-action="install" type="button">
+        <span class="tile-badge" aria-hidden="true">
+          <svg class="tile-ico" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 18h16"/></svg>
+        </span>
+        <span class="tile-text">
+          <span class="tile-label">Install Checked</span>
+          <span class="tile-sub">Clean batch</span>
+        </span>
+      </button>
+
+      <button class="metro-tile tile-teal" data-action="force-install" type="button">
+        <span class="tile-badge" aria-hidden="true">
+          <svg class="tile-ico" viewBox="0 0 24 24"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" fill="rgba(255,255,255,0.22)"/></svg>
+        </span>
+        <span class="tile-text">
+          <span class="tile-label">Force Install</span>
+          <span class="tile-sub">+ Machine retry</span>
+        </span>
+      </button>
+
+      <button class="metro-tile tile-purple" data-action="update-all" type="button">
+        <span class="tile-badge" aria-hidden="true">
+          <svg class="tile-ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/><polyline points="3 3 3 8 8 8"/><path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/><polyline points="21 21 21 16 16 16"/></svg>
+        </span>
+        <span class="tile-text">
+          <span class="tile-label">Update All</span>
+          <span class="tile-sub">Checked or all</span>
+        </span>
+      </button>
+
+      <button class="metro-tile tile-orange" data-action="force-update" type="button">
+        <span class="tile-badge" aria-hidden="true">
+          <svg class="tile-ico" viewBox="0 0 24 24"><path d="M12 2l2.6 5.4L20.5 8l-4.4 4.1 1.1 5.9L12 15.1 6.8 18l1.1-5.9L3.5 8l5.9-.6z" fill="rgba(255,255,255,0.22)"/></svg>
+        </span>
+        <span class="tile-text">
+          <span class="tile-label">Force Update</span>
+          <span class="tile-sub">+ Stubborn retry</span>
+        </span>
+      </button>
+
+      <button class="metro-tile tile-red" data-action="uninstall" type="button">
+        <span class="tile-badge" aria-hidden="true">
+          <svg class="tile-ico" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14" fill="rgba(255,255,255,0.16)"/></svg>
+        </span>
+        <span class="tile-text">
+          <span class="tile-label">Uninstall</span>
+          <span class="tile-sub">Remove checked</span>
+        </span>
+      </button>
+
+      <button class="metro-tile tile-magenta" data-action="force-uninstall" type="button">
+        <span class="tile-badge" aria-hidden="true">
+          <svg class="tile-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(255,255,255,0.18)"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+        </span>
+        <span class="tile-text">
+          <span class="tile-label">Force Uninstall</span>
+          <span class="tile-sub">Purge + MSI GUID</span>
+        </span>
+      </button>
+
+      <button class="metro-tile tile-cyan" id="tileLoadInstalled" type="button">
+        <span class="tile-badge" aria-hidden="true">
+          <svg class="tile-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="rgba(255,255,255,0.16)"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/></svg>
+        </span>
+        <span class="tile-text">
+          <span class="tile-label">Installed Apps</span>
+          <span class="tile-sub">Local inventory</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- Search + View Tabs Strip -->
+    <section class="control-strip">
+      <form id="searchForm" class="search-row">
+        <div class="search-input-wrap">
+          <svg class="search-glyph" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" class="win-input" type="search" placeholder="Search Winget (Ctrl+K) e.g. 7zip, vlc, git, or paste Package ID..." />
+        </div>
+        <button class="tile-btn tile-blue" type="submit">Search</button>
+        <button class="tile-btn tile-teal" id="btnAddDirectId" type="button" title="Add typed Package ID to checklist">+ Add ID</button>
+      </form>
+      <div class="view-tabs">
+        <button id="tabUpgrades" class="vtab active" type="button">
+          <span class="dot dot-purple"></span> Upgrades <span id="upCount" class="count-pill">0</span>
+        </button>
+        <button id="tabSearch" class="vtab" type="button">
+          <span class="dot dot-blue"></span> Search <span id="searchCount" class="count-pill">0</span>
+        </button>
+        <button id="tabInstalled" class="vtab" type="button">
+          <span class="dot dot-cyan"></span> Installed <span id="instCount" class="count-pill">0</span>
+        </button>
+        <button id="tabPins" class="vtab" type="button">
+          <span class="dot dot-amber"></span> Pins <span id="pinsCount" class="count-pill">0</span>
+        </button>
+        <button id="btnToggleDeep" class="vtab vtab-deep" type="button" aria-expanded="false">
+          <svg class="mini-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.11H21a2 2 0 0 1 0 4h-.09c-.64.09-1.15.51-1.41 1.11z"/></svg>
+          Deeper Options <span id="deepActivePill" class="count-pill">Safe</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Collapsible Compact Deeper Options Drawer -->
+    <section id="deepOptionsPanel" class="deep-wrap collapsed">
+      <div class="preset-bar">
+        <span class="preset-label">Quick Presets:</span>
+        <button id="presetSafe" class="mini-btn mini-blue" type="button">Balanced Safe</button>
+        <button id="presetForce" class="mini-btn mini-orange" type="button">Max Force</button>
+        <button id="presetPurge" class="mini-btn mini-red" type="button">Purge &amp; Clean</button>
+      </div>
+      <div class="deep-panel">
+        <div class="deep-box box-orange">
+          <div class="deep-box-head">
+            <span class="box-ico ico-orange"><svg class="mini-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <h3>Execution &amp; Force</h3>
+          </div>
+          <label class="switch-row"><span>Force Mode (<code>--force</code>)</span><input type="checkbox" class="win-switch" id="optForce" /></label>
+          <label class="switch-row"><span>Silent UI (<code>--silent</code>)</span><input type="checkbox" class="win-switch" id="optSilent" checked /></label>
+          <label class="switch-row"><span>Auto-Accept Agreements</span><input type="checkbox" class="win-switch" id="optAgreements" checked /></label>
+          <label class="switch-row"><span>Include Unknown Ver</span><input type="checkbox" class="win-switch" id="optIncludeUnknown" checked /></label>
+          <label class="switch-row"><span>No Prompts (<code>--disable-interactivity</code>)</span><input type="checkbox" class="win-switch" id="optDisablePrompt" /></label>
+          <label class="switch-row"><span>Allow Reboot (<code>--allow-reboot</code>)</span><input type="checkbox" class="win-switch" id="optAllowReboot" /></label>
+        </div>
+
+        <div class="deep-box box-blue">
+          <div class="deep-box-head">
+            <span class="box-ico ico-blue"><svg class="mini-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <h3>Target &amp; Scope</h3>
+          </div>
+          <label class="switch-row"><span>Exact ID (<code>--exact</code>)</span><input type="checkbox" class="win-switch" id="optExact" checked /></label>
+          <div class="field-pair">
+            <label for="optScope">Scope</label>
+            <select id="optScope" class="win-select">
+              <option value="">Auto (Retry Machine)</option>
+              <option value="machine">Machine</option>
+              <option value="user">User</option>
+            </select>
+          </div>
+          <div class="field-pair">
+            <label for="optArch">Arch</label>
+            <select id="optArch" class="win-select">
+              <option value="">Default</option>
+              <option value="x64">x64</option>
+              <option value="x86">x86</option>
+              <option value="arm64">arm64</option>
+            </select>
+          </div>
+          <div class="field-pair">
+            <label for="optSource">Source</label>
+            <select id="optSource" class="win-select">
+              <option value="">All Sources</option>
+              <option value="winget">winget</option>
+              <option value="msstore">msstore</option>
+              <option value="winget-font">winget-font</option>
+            </select>
+          </div>
+          <div class="field-pair">
+            <label for="optCount">Limit</label>
+            <select id="optCount" class="win-select">
+              <option value="15">15</option>
+              <option value="30" selected>30</option>
+              <option value="60">60</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="deep-box box-red">
+          <div class="deep-box-head">
+            <span class="box-ico ico-red"><svg class="mini-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <h3>Uninstall &amp; MSI</h3>
+          </div>
+          <label class="switch-row"><span>Purge Dir (<code>--purge</code>)</span><input type="checkbox" class="win-switch" id="optPurge" checked /></label>
+          <label class="switch-row"><span>All Versions (<code>--all-versions</code>)</span><input type="checkbox" class="win-switch" id="optAllVersions" checked /></label>
+          <div class="deep-note-box">
+            <strong>MSI GUID Recovery:</strong> Unambiguous Uninstall-hive <code>{GUID}</code> scan triggers <code>msiexec /x</code> when <code>Force Uninstall</code> fails.
+          </div>
+        </div>
+
+        <div class="deep-box box-teal">
+          <div class="deep-box-head">
+            <span class="box-ico ico-teal"><svg class="mini-ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></span>
+            <h3>Overrides</h3>
+          </div>
+          <div class="field-stack">
+            <label for="optVersion">Version (<code>--version</code>)</label>
+            <input id="optVersion" class="win-input-sm" type="text" placeholder="e.g. 24.09" />
+          </div>
+          <div class="field-stack">
+            <label for="optLocation">Install Folder (<code>--location</code>)</label>
+            <input id="optLocation" class="win-input-sm" type="text" placeholder="e.g. E:\Programs\App" />
+          </div>
+          <div class="field-stack">
+            <label for="optOverride">Custom Args (<code>--override</code>)</label>
+            <input id="optOverride" class="win-input-sm" type="text" placeholder="e.g. /S /ALLUSERS" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Non-blocking Inline Destructive Confirm Banner -->
+    <div id="confirmBar" class="confirm-bar hidden" role="alert">
+      <span id="confirmMsg">Confirm action?</span>
+      <div class="confirm-btns">
+        <button id="btnConfirmRun" class="mini-btn mini-red" type="button">Yes, Proceed</button>
+        <button id="btnConfirmCancel" class="mini-btn" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Compact Interactive Checklist Table -->
+    <section class="checklist-card">
+      <div class="checklist-toolbar">
+        <div class="chk-tools-left">
+          <button id="btnSelectAll" class="mini-btn mini-green" type="button">&#10003; All</button>
+          <button id="btnSelectNone" class="mini-btn" type="button">None</button>
+          <button id="btnInvertSel" class="mini-btn mini-purple" type="button">&#8644; Invert</button>
+          <button id="btnRefreshView" class="mini-btn mini-cyan" type="button">&#8635; Refresh</button>
+          <button id="btnPinSelected" class="mini-btn mini-orange" type="button" title="Block auto-updates on checked apps">Pin Checked</button>
+          <button id="btnUnpinSelected" class="mini-btn" type="button" title="Remove update pins on checked apps">Unpin</button>
+          <button id="btnExportBundle" class="mini-btn mini-blue" type="button" title="Download checked packages as WinGet JSON bundle">Export JSON</button>
+        </div>
+        <input id="tableFilter" class="win-input-sm filter-box" type="search" placeholder="Filter visible rows..." />
+      </div>
+
+      <div class="table-wrap">
+        <table id="pkgTable">
+          <thead>
+            <tr>
+              <th class="col-chk"><input id="masterCheck" type="checkbox" aria-label="Toggle all visible packages" /></th>
+              <th class="col-name">Package Name</th>
+              <th class="col-id">Package ID</th>
+              <th class="col-ver">Installed</th>
+              <th class="col-extra" id="colExtraHeader">Available / Match</th>
+              <th class="col-src">Source</th>
+              <th class="col-info">Info</th>
+            </tr>
+          </thead>
+          <tbody id="pkgBody">
+            <tr><td colspan="7" class="empty-msg">Loading available upgrades...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Compact Preview & Streaming Console -->
+    <section class="console-card">
+      <div class="preview-strip">
+        <span class="preview-tag">CLI Preview</span>
+        <code id="cmdPreview">Check packages or select an action tile above...</code>
+      </div>
+      <div class="console-head">
+        <div class="progress-wrap">
+          <span id="jobStatus" class="status-pill status-idle">Idle</span>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          <span id="progressText" class="progress-text">0 / 0</span>
+        </div>
+        <div class="console-btns">
+          <button id="btnStopJob" class="mini-btn mini-red" type="button" disabled>Stop</button>
+          <button id="btnCopyLog" class="mini-btn mini-blue" type="button">Copy</button>
+          <button id="btnClearLog" class="mini-btn" type="button">Clear</button>
+        </div>
+      </div>
+      <pre id="consoleLog" class="console-log">WinGetPro Desktop GUI ready. CLI Engine: {{ wgpro_path }}</pre>
+    </section>
+  </div>
+
+  <!-- Details Drawer Modal -->
+  <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle">Package Metadata</strong>
+        <button id="btnCloseModal" class="mini-btn mini-red" type="button">Close (Esc)</button>
+      </div>
+      <pre id="modalBody" class="modal-pre"></pre>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

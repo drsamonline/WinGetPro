@@ -1,0 +1,28 @@
+# Rust build outputs & local overrides
+target/
+cli/.cargo/config.toml
+**/*.rs.bk
+
+# Python virtualenvs, caches & test artifacts
+.venv/
+venv/
+**/__pycache__/
+**/*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Compiled Windows binaries & archives (built cleanly via scripts/build_release.ps1 or GitHub Releases)
+*.exe
+*.pdb
+dist/
+out/
+
+# Logs, OS & editor metadata
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

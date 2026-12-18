@@ -1,0 +1,20 @@
+[package]
+name = "wgpro"
+version = "1.1.0"
+edition = "2021"
+description = "Single-binary Rust helper for WinGet search, install, uninstall, update-all, force-update, force-install, and force-uninstall."
+
+[[bin]]
+name = "wgpro"
+path = "src/main.rs"
+
+[[bin]]
+name = "WinGetPro_GUI"
+path = "src/bin/wingetpro_gui.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
