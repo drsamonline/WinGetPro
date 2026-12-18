@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import threading
 import uuid
-
+from dataclasses import dataclass, field
+from pathlib import Path
 
 ALLOWED_SCOPES = {"", "user", "machine"}
 ALLOWED_ARCHS = {"", "x64", "x86", "arm64"}
@@ -226,12 +225,7 @@ def _find_word_start(haystack: str, word: str) -> int | None:
 
 def _parse_row(line: str, offsets: list[tuple[str, int]]) -> dict[str, str] | None:
     stripped = line.strip()
-    if (
-        not stripped
-        or stripped.endswith("available.")
-        or stripped.startswith("<")
-        or stripped.startswith("The following")
-    ):
+    if not stripped or stripped.endswith("available.") or stripped.startswith(("<", "The following")):
         return None
     record = {"name": "", "id": "", "version": "", "available": "", "match": "", "source": ""}
     for idx, (col, start) in enumerate(offsets):
@@ -380,6 +374,7 @@ class SubprocessRunner:
                 encoding="utf-8",
                 errors="replace",
                 timeout=timeout_s,
+                check=False,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             return proc.returncode, proc.stdout, proc.stderr
@@ -478,7 +473,7 @@ class JobRegistry:
                     if code != 0:
                         final_code = code
                         job.lines.append(f"[{idx}/{job.total}] exited with code {code}")
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - worker thread must never die mid-batch
             final_code = 1
             self._append_line(job, f"[ERROR] Execution aborted: {exc}")
         with job.lock:

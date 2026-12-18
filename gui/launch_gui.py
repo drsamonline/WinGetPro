@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
 import shutil
 import socket
 import subprocess
@@ -9,6 +8,7 @@ import threading
 import time
 import urllib.request
 import webbrowser
+from pathlib import Path
 
 from app import create_app
 

@@ -4,7 +4,6 @@ import json
 import time
 
 from flask import Flask, Response, jsonify, render_template, request
-
 from winget_service import (
     DeeperOptions,
     JobRegistry,
