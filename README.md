@@ -58,6 +58,12 @@ flowchart LR
 
 ```powershell
 # 1. Build CLI + zero-console GUI launcher & run full verification
+
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="WinGetPro: Offline-first, open source - no account, no telemetry." width="100%">
+</p>
+<!-- visual:end -->
 .\scripts\build_release.ps1
 
 # 2. Setup GUI environment cleanly
