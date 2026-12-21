@@ -61,7 +61,7 @@ flowchart LR
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="WinGetPro: Offline-first, open source - no account, no telemetry." width="100%">
+  <img src="assets/readme/card.svg" alt="WinGetPro: Zero-Dependency Rust CLI + Zero-Console Windows 10 Flask GUI for WinGet Search, install, uninstall, update all apps, and trigger Force Install, Force Update &amp; Force Uninstall (with unambiguous MSI Registry {GUID} recovery)." width="100%">
 </p>
 <!-- visual:end -->
 .\scripts\build_release.ps1
